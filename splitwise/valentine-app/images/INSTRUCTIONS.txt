@@ -1,0 +1,78 @@
+╔══════════════════════════════════════════════════════════════╗
+║          PEACH & GOMA GIF LABELING GUIDE                     ║
+╚══════════════════════════════════════════════════════════════╝
+
+📁 Replace the empty placeholder files with your Peach & Goma GIFs
+   Keep the EXACT same filenames!
+
+REQUIRED FILES (9 GIFs):
+========================
+
+✅ 1-normal.gif
+   └─ Normal/cute pose - This shows first when page loads
+      Example: Peach & Goma sitting together, looking cute
+
+✅ 2-sad.gif
+   └─ Sad expression - First reaction to clicking NO
+      Example: Droopy eyes, sad face
+
+✅ 3-crying.gif
+   └─ Crying with tears - Gets more emotional
+      Example: Tears falling, very sad
+
+✅ 4-shocked.gif
+   └─ Shocked/surprised - "Why would you say no?!"
+      Example: Wide eyes, surprised expression
+
+✅ 5-pleading.gif
+   └─ Pleading/begging - Really wants you to say yes
+      Example: Puppy eyes, begging pose
+
+✅ 6-heartbroken.gif
+   └─ Heartbroken - Dramatic sadness
+      Example: Broken heart, very emotional
+
+✅ 7-begging.gif
+   └─ Begging with paws - Desperate plea
+      Example: Paws together, begging gesture
+
+✅ 8-lonely.gif
+   └─ Lonely/abandoned - Final sad attempt
+      Example: Sitting alone, looking lonely
+
+✅ 9-happy.gif
+   └─ Happy/celebrating - Shows when YES is clicked! 🎉
+      Example: Jumping, dancing, hearts, celebration
+
+
+HOW TO ADD YOUR GIFS:
+=====================
+
+1. Download Peach & Goma GIFs from:
+   • Pinterest: pinterest.com/search/pins/?q=peach+and+goma+gif
+   • Tenor: tenor.com/search/peach-and-goma-gifs
+   • Giphy: giphy.com/search/peach-and-goma
+
+2. Save/rename each GIF to match the labels above
+   Example: Save your sad Peach & Goma GIF as "2-sad.gif"
+
+3. Replace the empty placeholder files in this folder
+
+4. Open valentine-peach-goma-local.html in your browser
+
+5. Done! Your GIFs will show up! 🎉
+
+
+TIPS:
+=====
+• Filenames are case-sensitive! Use lowercase
+• Keep the number prefix (1-, 2-, 3-, etc.)
+• If you can't find all 9, use the same GIF multiple times
+• Recommended size: Under 1MB per GIF for fast loading
+• The app has emoji fallbacks if GIFs don't load
+
+
+QUICK TEST:
+===========
+Open valentine-peach-goma-local.html now - it works with emojis
+as placeholders until you add your GIFs!

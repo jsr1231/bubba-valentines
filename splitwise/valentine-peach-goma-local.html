@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #fbcfe8 50%, #f9a8d4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 35px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 35px;
+            box-shadow: 0 20px 60px rgba(251, 207, 232, 0.5);
+            max-width: 90%;
+            width: 550px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .question {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8em;
+            color: #ec4899;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 6px rgba(236, 72, 153, 0.3);
+            animation: pulse 2s infinite;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cat-display {
+            width: 280px;
+            height: 280px;
+            margin: 30px auto;
+            animation: bounce 1.5s ease-in-out infinite;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .cat-display img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+            border-radius: 20px;
+        }
+
+        .cat-display .emoji-fallback {
+            font-size: 120px;
+            display: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        .emotion-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.4em;
+            color: #db2777;
+            margin: 25px 0;
+            min-height: 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Quicksand', sans-serif;
+            padding: 18px 45px;
+            font-size: 1.6em;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3), 0 0 20px rgba(236, 72, 153, 0.2); }
+            50% { box-shadow: 0 8px 30px rgba(236, 72, 153, 0.6), 0 0 40px rgba(236, 72, 153, 0.4); }
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            position: relative;
+            opacity: 1;
+            display: inline-block;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .celebration.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .celebration-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            color: #ec4899;
+            margin-bottom: 25px;
+            animation: zoomBounce 1s ease;
+            text-shadow: 3px 3px 8px rgba(236, 72, 153, 0.4);
+            letter-spacing: 2px;
+        }
+
+        @keyframes zoomBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .happy-cat {
+            width: 350px;
+            height: 350px;
+            animation: dance 1s ease infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .happy-cat img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 16px rgba(236, 72, 153, 0.3));
+            border-radius: 20px;
+        }
+
+        .happy-cat .emoji-fallback {
+            font-size: 150px;
+            display: none;
+        }
+
+        @keyframes dance {
+            0% { transform: rotate(-10deg) scale(1); }
+            100% { transform: rotate(10deg) scale(1.1); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ec4899;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .hearts {
+            position: absolute;
+            font-size: 30px;
+            animation: floatUp 3s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .question {
+                font-size: 1.8em;
+            }
+            .cat-display {
+                width: 200px;
+                height: 200px;
+            }
+            .btn {
+                font-size: 1.2em;
+                padding: 12px 30px;
+            }
+            .celebration-text {
+                font-size: 2em;
+            }
+            .happy-cat {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="question">Will you be my Valentine?</h1>
+        <div class="cat-display" id="catDisplay">
+            <img id="catImage" src="images/1-normal.gif" alt="Bubba">
+            <div class="emoji-fallback" id="emojiFallback">🐱💕</div>
+        </div>
+        <div class="emotion-text" id="emotionText">Bubba is waiting for your answer... 💕</div>
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">YES 💕</button>
+            <button class="btn no-btn" id="noBtn">NO</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-text">YAY! 💕 I knew it!</div>
+        <div class="happy-cat">
+            <img id="happyImage" src="images/9-happy.gif" alt="Happy Bubba">
+            <div class="emoji-fallback" id="happyEmojiFallback">😻💕✨</div>
+        </div>
+        <div class="celebration-text" style="font-size: 2.2em;">Happy Valentine's Day, my love! 💕✨</div>
+    </div>
+
+    <script>
+        // Bubba emotions with numbered GIF files (7 emotions total)
+        const emotions = [
+            { gif: 'images/2-sad.gif', emoji: '😔💭', text: 'Wait... why no? 🥺' },
+            { gif: 'images/3-crying.gif', emoji: '😭💧', text: 'Bubba is getting sad... 💔' },
+            { gif: 'images/4-shocked.gif', emoji: '😱💫', text: 'Please say yes, my love? 💕' },
+            { gif: 'images/5-pleading.gif', emoji: '🥺👉👈', text: 'My heart is breaking... 💔' },
+            { gif: 'images/6-heartbroken.gif', emoji: '💔😢', text: 'Pretty please with sugar on top? 🥺✨' },
+            { gif: 'images/7-begging.gif', emoji: '🐾🥹', text: 'But... I love you so much! 💕' },
+            { gif: 'images/8-lonely.gif', emoji: '😿🌧️', text: 'I guess... I\'ll just wait here alone... 💔' }
+        ];
+
+        let currentEmotion = 0;
+        let noClickCount = 0;
+        let yesScale = 1;
+        let useEmojiFallback = false;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const catImage = document.getElementById('catImage');
+        const emojiFallback = document.getElementById('emojiFallback');
+        const catDisplay = document.getElementById('catDisplay');
+        const emotionText = document.getElementById('emotionText');
+        const celebration = document.getElementById('celebration');
+        const happyImage = document.getElementById('happyImage');
+        const happyEmojiFallback = document.getElementById('happyEmojiFallback');
+
+        // Handle image load errors - fallback to emoji
+        catImage.onerror = function() {
+            useEmojiFallback = true;
+            catImage.style.display = 'none';
+            emojiFallback.style.display = 'block';
+            emojiFallback.textContent = '🐱💕';
+        };
+
+        happyImage.onerror = function() {
+            happyImage.style.display = 'none';
+            happyEmojiFallback.style.display = 'block';
+        };
+
+        // Make YES button grow with each NO click
+        function growYesButton() {
+            yesScale += 0.15;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            yesBtn.style.background = `linear-gradient(135deg, 
+                hsl(${330 + noClickCount * 5}, 80%, ${50 + noClickCount * 2}%), 
+                hsl(${340 + noClickCount * 5}, 70%, ${60 + noClickCount * 2}%))`;
+        }
+
+        // Move NO button away on hover/click - KEEP IT VISIBLE!
+        function moveNoButton() {
+            // Use simple percentage-based positioning to keep button in viewport
+            // Random position between 10% and 80% of viewport (safe zone)
+            const randomX = 10 + Math.random() * 70; // 10% to 80%
+            const randomY = 10 + Math.random() * 70; // 10% to 80%
+            
+            // Apply styles with percentage positioning (always stays in viewport)
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + '%';
+            noBtn.style.top = randomY + '%';
+            noBtn.style.transition = 'all 0.3s ease-out';
+            noBtn.style.zIndex = '100';
+            noBtn.style.opacity = '1';
+            noBtn.style.display = 'block';
+            noBtn.style.visibility = 'visible';
+        }
+
+        // Handle NO button interactions - only move on hover after 7th click
+        noBtn.addEventListener('mouseenter', () => {
+            if (noClickCount >= 7) {
+                moveNoButton();
+            }
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            noClickCount++;
+            
+            // Don't allow more than 7 clicks
+            if (noClickCount > 7) {
+                return;
+            }
+            
+            // Ensure button stays visible (safeguard)
+            if (noClickCount <= 6) {
+                noBtn.style.opacity = '1';
+                noBtn.style.display = 'block';
+                noBtn.style.visibility = 'visible';
+            }
+            
+            // Move NO button immediately on click
+            moveNoButton();
+            
+            // Use current emotion THEN increment for next time
+            if (useEmojiFallback) {
+                emojiFallback.textContent = emotions[currentEmotion].emoji;
+            } else {
+                catImage.src = emotions[currentEmotion].gif;
+                // Set emoji as backup if image fails
+                catImage.onerror = function() {
+                    useEmojiFallback = true;
+                    catImage.style.display = 'none';
+                    emojiFallback.style.display = 'block';
+                    emojiFallback.textContent = emotions[currentEmotion].emoji;
+                };
+            }
+            
+            // Update emotion text with current emotion
+            const currentEmotionIndex = currentEmotion;
+            emotionText.textContent = emotions[currentEmotionIndex].text;
+            
+            // Increment emotion for next click
+            if (currentEmotion < emotions.length - 1) {
+                currentEmotion++;
+            }
+            
+            // Make cat shake sadly
+            catDisplay.style.animation = 'none';
+            setTimeout(() => {
+                catDisplay.style.animation = 'bounce 1.5s ease-in-out infinite, shake 0.5s';
+            }, 10);
+            
+            // Grow YES button
+            growYesButton();
+            
+            // Make NO button smaller with each click (but keep it visible)
+            const currentScale = Math.max(0.5, 1 - (noClickCount * 0.08));
+            
+            // ALWAYS keep button visible and clickable for clicks 1-6
+            if (noClickCount <= 6) {
+                noBtn.style.transform = `scale(${currentScale})`;
+                noBtn.style.opacity = '1';
+                noBtn.style.pointerEvents = 'auto';
+                noBtn.style.display = 'block';
+                noBtn.style.visibility = 'visible';
+            }
+            
+            // ONLY on the 7th click, make NO button fade out
+            if (noClickCount === 7) {
+                noBtn.style.transform = `scale(${currentScale})`;
+                // Wait 2 seconds, then fade out
+                setTimeout(() => {
+                    noBtn.style.transition = 'opacity 1.5s ease-out';
+                    noBtn.style.opacity = '0';
+                    setTimeout(() => {
+                        noBtn.style.display = 'none';
+                        noBtn.style.pointerEvents = 'none';
+                        noBtn.style.visibility = 'hidden';
+                    }, 1500);
+                }, 2000);
+            }
+            
+            // Add floating hearts
+            createFloatingHeart();
+        });
+
+        // Handle YES button click
+        yesBtn.addEventListener('click', () => {
+            celebration.classList.add('active');
+            createConfetti();
+            createCelebrationHearts();
+        });
+
+        // Create floating heart animation
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'hearts';
+            heart.textContent = '💔';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Create confetti for celebration
+        function createConfetti() {
+            const colors = ['#ec4899', '#f472b6', '#fbcfe8', '#fce7f3', '#fbbf24'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.borderRadius = '50%';
+                    celebration.appendChild(confetti);
+                }, i * 30);
+            }
+        }
+
+        // Create celebration hearts
+        function createCelebrationHearts() {
+            const hearts = ['💖', '💕', '💗', '💝', '❤️', '🌸', '✨', '🎉'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'hearts';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    celebration.appendChild(heart);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>

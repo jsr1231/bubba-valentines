@@ -1,0 +1,79 @@
+╔═══════════════════════════════════════════════════════════════╗
+║     PEACH & GOMA VALENTINE - QUICK START GUIDE               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✅ SETUP COMPLETE! Here's what you have:
+
+📁 YOUR FOLDER STRUCTURE:
+   splitwise/
+   ├── valentine-peach-goma-local.html  ← Open this file!
+   ├── OPEN-VALENTINE.bat               ← Or double-click this
+   └── images/
+       ├── 1-normal.gif      ← Replace with your GIF
+       ├── 2-sad.gif         ← Replace with your GIF
+       ├── 3-crying.gif      ← Replace with your GIF
+       ├── 4-shocked.gif     ← Replace with your GIF
+       ├── 5-pleading.gif    ← Replace with your GIF
+       ├── 6-heartbroken.gif ← Replace with your GIF
+       ├── 7-begging.gif     ← Replace with your GIF
+       ├── 8-lonely.gif      ← Replace with your GIF
+       └── 9-happy.gif       ← Replace with your GIF
+
+
+🎯 HOW TO ADD YOUR GIFS (3 STEPS):
+
+   STEP 1: Download Peach & Goma GIFs
+   ────────────────────────────────────
+   Go to: https://www.pinterest.com/search/pins/?q=peach+and+goma+gif
+   
+   Find GIFs showing these emotions:
+   • Normal/cute pose
+   • Sad
+   • Crying
+   • Shocked
+   • Pleading
+   • Heartbroken
+   • Begging
+   • Lonely
+   • Happy/celebrating
+
+
+   STEP 2: Save GIFs with Correct Names
+   ─────────────────────────────────────
+   When you download a GIF, save it as:
+   
+   Sad GIF → Save as "2-sad.gif"
+   Crying GIF → Save as "3-crying.gif"
+   Happy GIF → Save as "9-happy.gif"
+   
+   Save all GIFs into the "images" folder
+
+
+   STEP 3: Open the App
+   ────────────────────
+   Double-click: OPEN-VALENTINE.bat
+   OR
+   Open: valentine-peach-goma-local.html in your browser
+
+
+💡 TIPS:
+
+   • The app works NOW with emoji placeholders!
+   • Add GIFs one at a time - no rush
+   • Can't find all 9? Use the same GIF multiple times
+   • Filenames must match EXACTLY (lowercase, with dashes)
+   • See images/INSTRUCTIONS.txt for detailed guide
+
+
+🚀 READY TO TEST?
+
+   1. Double-click OPEN-VALENTINE.bat
+   2. The app opens with cute emojis
+   3. Add your GIFs whenever you're ready
+   4. Refresh browser to see your GIFs!
+
+
+📝 NEED HELP?
+
+   Check: images/INSTRUCTIONS.txt
+   For detailed labeling guide with examples
